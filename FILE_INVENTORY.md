@@ -1,0 +1,26 @@
+# Jarvis project inventory
+
+- `engine.py`, `src/jarvis/engine.py` — independent, persistent Python analysis loop with guarded demo order support.
+- `launcher.py`, `start_jarvis.bat`, `stop_jarvis.bat`, `status_jarvis.bat` — background lifecycle controls; no Chrome dependency.
+- `run.py`, `open_dashboard.bat`, `start.ps1`, `static/` — existing optional local dashboard server and UI.
+- `src/jarvis/market_data.py` — MT5 snapshot reads and stale/missing/spread validation.
+- `src/jarvis/broker/mt5_gateway.py` — MetaTrader5 connection, identity/permission checks, market data, exposure/history, and guarded demo market-order/close primitives.
+- `src/jarvis/strategies/registry.py`, `src/jarvis/strategies/pullback.py`, `src/jarvis/strategies/liquidity_sweep.py` — fallback strategy selection, existing pullback, and scalping Liquidity Sweep Reversal.
+- `src/jarvis/agents/` — Scout, Anti-Chase, Risk Manager, gated demo Execution Manager, Prediction Analyst and Performance Optimizer.
+- `src/jarvis/orchestrator.py`, `src/jarvis/storage.py` — signal pipeline, SQLite persistence and dashboard monitoring state.
+- `verify_mt5_readonly.py`, `install_mt5.bat`, `requirements-mt5.txt` — connector install and terminal verification without an order.
+- `data/engine_status.json`, `data/mt5_symbols.json`, `data/mt5_history.json`, `logs/jarvis-engine.log` — ignored runtime state, cached MT5 reads and rotating logs.
+- `config.example.json` — secret-free defaults; local `config.json` is ignored and contains this terminal path/server/time offset, but no credentials.
+- `tests/` — offline unit suite using synthetic data and fake broker responses; no test submits MT5 orders.
+- `integrations/` — prior display-only MT5 overlay and TradingView-side reference indicator.
+- `README.md`, `IMPLEMENTATION_CHECKLIST.md` — setup, operation and verified limitations.
+- `src/jarvis/chart_bridge.py`, `integrations/mt5/JarvisChartSignals.mq5` — engine-to-chart signal files and the display-only indicator that follows the chart's symbol.
+- `docs/UPGRADE_NOTES.md`, `docs/news_calendar.example.json` — 0.3.0 audit/changes/rollback and the local calendar template.
+- `tests/test_upgrade.py` — tests for the 0.3.0 changes.
+- `src/jarvis/preflight.py`, `preflight.py/.bat` — read-only readiness report.
+- `src/jarvis/trade_recorder.py` — MT5 deal history to closed-trade records.
+- `src/jarvis/history_io.py`, `export_history.py/.bat`, `run_backtest.py/.bat` — candle export and backtest runner.
+- `src/jarvis/scalp_research/*`, `research_scalp.py/.bat`, `docs/SCALP_RESEARCH.md` — M1 scalping research workflow (diagnose, experiment, freeze, out-of-sample once).
+- `tests/test_scalp_research.py` — parity with the original strategy, no-look-ahead, simulator mechanics, OOS lock, diagnostics.
+- `static/chart.js`, `static/ui.js` — dashboard candlestick chart and UI layer; `docs/UI_REDESIGN.md` — redesign notes.
+- `tests/test_dashboard_ui.py`, `tests/ui/*` — dashboard endpoint/integrity tests and optional Chromium browser tests (synthetic fixture).

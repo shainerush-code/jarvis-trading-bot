@@ -1,0 +1,16 @@
+[project]
+name = "jarvis-trading-workstation"
+version = "0.5.0"
+description = "Local-first read-only market analysis engine and monitoring dashboard"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+mt5 = ["MetaTrader5"]
+
+[tool.unittest]
+start-directory = "tests"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

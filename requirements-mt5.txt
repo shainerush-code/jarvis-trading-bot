@@ -1,0 +1,2 @@
+# Optional Windows connector published by MetaQuotes Software Corp.
+MetaTrader5

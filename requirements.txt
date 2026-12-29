@@ -1,0 +1,2 @@
+# Core application uses Python 3.12 standard library only.
+# Optional Windows demo-terminal connector: MetaTrader5 (install separately when MT5 is available).

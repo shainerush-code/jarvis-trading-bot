@@ -1,0 +1,87 @@
+{
+  "host": "127.0.0.1",
+  "port": 8765,
+  "database_path": "data/jarvis.sqlite3",
+  "mode": "demo",
+  "live_enabled": false,
+  "trading_enabled": false,
+  "scalping_enabled": true,
+  "instrument": "XAUUSD",
+  "watchlist": [
+    "XAUUSD",
+    "EURUSD",
+    "FX Vol 20",
+    "FX Vol 40",
+    "FX Vol 60",
+    "FX Vol 80",
+    "FX Vol 99"
+  ],
+  "profiles": [
+    "scalping",
+    "intraday"
+  ],
+  "symbol_aliases": {
+    "XAUUSD": [
+      "XAUUSD",
+      "GOLD"
+    ],
+    "EURUSD": [
+      "EURUSD"
+    ],
+    "FX Vol 20": [
+      "FX Vol 20",
+      "FX Vol.20",
+      "FXVol20",
+      "FXVolatility20"
+    ],
+    "FX Vol 40": [
+      "FX Vol 40",
+      "FX Vol.40",
+      "FXVol40",
+      "FXVolatility40"
+    ],
+    "FX Vol 60": [
+      "FX Vol 60",
+      "FX Vol.60",
+      "FXVol60",
+      "FXVolatility60"
+    ],
+    "FX Vol 80": [
+      "FX Vol 80",
+      "FX Vol.80",
+      "FXVol80",
+      "FXVolatility80"
+    ],
+    "FX Vol 99": [
+      "FX Vol 99",
+      "FX Vol.99",
+      "FXVol99",
+      "FXVolatility99"
+    ]
+  },
+  "mt5_terminal_path": "C:\\Program Files\\Weltrade MT5 Terminal\\terminal64.exe",
+  "expected_server": "Weltrade-Demo",
+  "expected_login": null,
+  "mt5_server_utc_offset_hours": 3,
+  "risk_budget_pct": 15,
+  "daily_loss_limit_pct": 20,
+  "max_open_xau_positions": 3,
+  "max_open_positions": 5,
+  "max_data_age_seconds": 180,
+  "max_quote_age_seconds": 15,
+  "engine_interval_seconds": 30,
+  "max_spread_points": 2000.0,
+  "assumed_slippage_points": 5.0,
+  "max_spread_price": 5.0,
+  "assumed_slippage_price": 0.15,
+  "commission_per_lot_round_turn": 0.0,
+  "calendar_available": false,
+  "manual_news_blackouts_utc": [],
+  "default_profile": "scalping",
+  "max_spread_risk_fraction": 0.2,
+  "news_policy": "demo_unverified",
+  "news_blackout_minutes": 15,
+  "align_to_bar_close": true,
+  "bar_close_delay_seconds": 2,
+  "mt5_files_dir": ""
+}

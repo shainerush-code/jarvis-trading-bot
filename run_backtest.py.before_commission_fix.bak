@@ -1,0 +1,77 @@
+"""Backtest the Jarvis pullback strategy on exported candles (60% development / 20% validation / 20% untouched).
+
+    py -3.12 run_backtest.py                        # XAUUSD, both profiles, costs from the export
+    py -3.12 run_backtest.py --spread 0.30 --slippage 0.10 --profile scalping
+
+Costs matter more than anything else for scalping, so the spread defaults to the median spread measured during
+export (or your config's assumption) and is charged on every trade. Results are saved so the dashboard's
+Performance Lab can show them. A pass here earns forward demo testing, never live money.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from uuid import uuid4
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "src"))
+
+from jarvis.backtesting import run_backtest
+from jarvis.history_io import format_report, load_history, resolve_spread, validate_history
+from jarvis.orchestrator import Orchestrator
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--instrument", default="XAUUSD")
+    parser.add_argument("--dir", default=str(ROOT / "data" / "history"))
+    parser.add_argument("--profile", choices=["scalping", "intraday", "both"], default="both")
+    parser.add_argument("--spread", type=float)
+    parser.add_argument("--slippage", type=float)
+    parser.add_argument("--commission", type=float)
+    parser.add_argument("--no-cost-gate", action="store_true", help="also trade setups the live Anti-Chase Guard would refuse")
+    parser.add_argument("--risk-pct", type=float, help="risk per trade used to simulate account drawdown (default: your config)")
+    args = parser.parse_args()
+
+    app = Orchestrator(ROOT)
+    folder = Path(args.dir) / args.instrument
+    meta = json.loads((folder / "meta.json").read_text(encoding="utf-8")) if (folder / "meta.json").is_file() else {}
+    try:
+        spread, spread_source = resolve_spread(args.spread, meta)
+    except ValueError as error:
+        print(f"Cannot run: {error}")
+        return 1
+    slippage = app.settings.assumed_slippage_price if args.slippage is None else args.slippage
+    commission = app.settings.commission_per_lot_round_turn if args.commission is None else args.commission
+    risk_pct = args.risk_pct or app.settings.risk_budget_pct
+    print(f"Spread used: {spread} ({spread_source}) | slippage per side {slippage} | commission {commission} | "
+          f"drawdown simulated at {risk_pct}% risk per trade\n")
+
+    status = 0
+    for profile in (["scalping", "intraday"] if args.profile == "both" else [args.profile]):
+        try:
+            notes: list[str] = []
+            bars = load_history(folder, profile, notes)
+            for note in notes:
+                print(f"Note: {note}")
+            validate_history(bars)
+            result = run_backtest(profile, bars, spread_price=float(spread), slippage_price=float(slippage),
+                                  commission_per_unit=float(commission), instrument=args.instrument,
+                                  risk_pct=float(risk_pct), cost_gate=None if args.no_cost_gate else {
+                                      "max_spread_risk_fraction": app.settings.max_spread_risk_fraction,
+                                      "assumed_slippage_price": app.settings.assumed_slippage_price})
+        except (FileNotFoundError, ValueError) as error:
+            print(f"{profile}: cannot run - {error}\n")
+            status = 1
+            continue
+        result["run_id"] = str(uuid4())
+        result["data_source"] = f"exported MT5 candles: {folder}"
+        app.storage.save_backtest(result["run_id"], result)
+        print(format_report(result) + "\n")
+    return status
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

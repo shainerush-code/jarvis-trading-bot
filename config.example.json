@@ -1,0 +1,56 @@
+{
+  "host": "127.0.0.1",
+  "port": 8765,
+  "database_path": "data/deriv_smc_v1.sqlite3",
+  "mode": "demo",
+  "live_enabled": false,
+  "trading_enabled": false,
+  "scalping_enabled": true,
+  "instrument": "Volatility 10 Index",
+  "watchlist": [
+    "Volatility 10 Index",
+    "Boom 500 Index",
+    "Range Break 100 Index"
+  ],
+  "profiles": [
+    "scalping"
+  ],
+  "symbol_aliases": {
+    "Volatility 10 Index": [
+      "Volatility 10 Index"
+    ],
+    "Boom 500 Index": [
+      "Boom 500 Index"
+    ],
+    "Range Break 100 Index": [
+      "Range Break 100 Index"
+    ]
+  },
+  "mt5_terminal_path": "C:\\Program Files\\MetaTrader 5 Terminal\\terminal64.exe",
+  "expected_server": "Deriv-Demo",
+  "expected_login": 32477226,
+  "mt5_server_utc_offset_hours": 0,
+  "risk_budget_pct": 0.5,
+  "daily_loss_limit_pct": 2,
+  "max_open_xau_positions": 3,
+  "max_open_positions": 5,
+  "max_data_age_seconds": 180,
+  "max_quote_age_seconds": 15,
+  "engine_interval_seconds": 30,
+  "max_spread_points": 2000.0,
+  "assumed_slippage_points": 5.0,
+  "max_spread_price": 5,
+  "assumed_slippage_price": 0.15,
+  "commission_per_lot_round_turn": 0.0,
+  "calendar_available": false,
+  "manual_news_blackouts_utc": [],
+  "default_profile": "scalping",
+  "max_spread_risk_fraction": 0.2,
+  "news_policy": "demo_unverified",
+  "news_blackout_minutes": 15,
+  "align_to_bar_close": true,
+  "bar_close_delay_seconds": 2,
+  "mt5_files_dir": "",
+  "broker_name": "deriv",
+  "research_only": true
+}
